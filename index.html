@@ -1,0 +1,80 @@
+<html>
+<head>
+    <title>Diary: Life is full of ...</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body background="https://www.laufeymusic.com/dist/img/star-bg.jpg" 
+      style="background-size: cover; background-attachment: fixed; background-repeat: no-repeat; margin: 0; padding: 0;">
+
+    <br><br>
+    <center>
+        <table border="0" width="550" cellpadding="35" style="background-color: rgba(0, 0, 0, 0.7); border: 1.5px solid white; border-radius: 12px; backdrop-filter: blur(8px);">
+            <tr>
+                <td align="center">
+                    <font face="Playfair Display" size="6" color="white"><i><b>Diary: Life is full of ...</b></i></font>
+                    <hr width="60%" color="white" size="1" style="opacity: 0.4;">
+                    
+                    <table width="100%" border="0" cellpadding="12" style="background-color: rgba(255, 255, 255, 0.08); border-radius: 8px;">
+                        <tr>
+                            <td align="left">
+                                <font face="Montserrat" color="white" size="1" style="line-height: 1.5; letter-spacing: 0.5px;">
+                                   <b>GUIDELINES:</b><br>
+                                   1. <b>Honesty:</b> This is your safe space.<br>
+                                   2. <b>Release:</b> Let the words carry the weight.
+                                </font>
+                            </td>
+                        </tr>
+                    </table>
+                    
+                    <br>
+                    <p align="left"><font face="Playfair Display" color="white" size="4"><b>Dear Life,</b></font></p>
+
+                    <textarea id="messageInput" rows="6" style="width: 100%; font-family: 'Montserrat'; border: 1px solid rgba(255,255,255,0.5); padding: 12px; font-size: 13px; background-color: rgba(255, 255, 255, 0.15); color: white; outline: none; border-radius: 5px; resize: none;" placeholder="Write your letter here..."></textarea>
+                    
+                    <br><br>
+                    <table border="1" bordercolor="white" bgcolor="purple" width="160" style="cursor: pointer; border-radius: 20px;" onclick="saveNoteSilently()">
+                        <tr><td align="center" style="padding: 10px;"><font color="white" face="Montserrat" size="2"><b>SEND MAIL</b></font></td></tr>
+                    </table>
+                    
+                    <br>
+                    <span style="cursor: pointer;" onclick="checkPassword()">
+                        <font face="Montserrat" color="#aaa" size="1"><b>VIEW ARCHIVE →</b></font>
+                    </span>
+                </td> </tr>
+        </table>
+    </center>
+
+    <script>
+        function saveNoteSilently() {
+            var text = document.getElementById("messageInput").value;
+            if (text.trim() === "") { alert("Please write something..."); return; }
+            
+            var now = new Date();
+            var dateString = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + " | " + now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            
+            // Mas matibay na pagkuha ng data
+            var existingData = localStorage.getItem("diaryNotes");
+            var notesArray = existingData ? JSON.parse(existingData) : [];
+            
+            // Add new note
+            notesArray.unshift({ date: dateString, content: text });
+            
+            // Save
+            localStorage.setItem("diaryNotes", JSON.stringify(notesArray));
+            
+            // Feedback
+            document.getElementById("messageInput").value = "";
+            alert("Sent! Your message is now in the archive.");
+        }
+
+        function checkPassword() {
+            var pw = prompt("Enter Password to view Archive:");
+            if (pw === "01032005") {
+                window.location.href = "wall.html";
+            } else {
+                alert("Incorrect Password.");
+            }
+        }
+    </script>
+</body>
+</html>

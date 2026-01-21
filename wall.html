@@ -1,0 +1,73 @@
+<html>
+<head>
+    <title>Diary: Archive</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        body { font-family: 'Montserrat', sans-serif; }
+        .note-item { background: rgba(255, 255, 255, 0.1); border-left: 3px solid purple; padding: 18px; margin-top: 15px; color: white; border-radius: 0 8px 8px 0; position: relative; }
+        .note-text { font-size: 13px; line-height: 1.6; font-weight: 300; display: block; margin-top: 8px; }
+        .date-text { font-size: 10px; color: #bbb; }
+        .del-btn { position: absolute; top: 10px; right: 15px; color: #ff4d4d; cursor: pointer; font-size: 10px; opacity: 0.5; }
+        .del-btn:hover { opacity: 1; }
+    </style>
+</head>
+<body background="https://www.laufeymusic.com/dist/img/star-bg.jpg" 
+      style="background-size: cover; background-attachment: fixed; background-repeat: no-repeat;">
+
+    <br><br>
+    <center>
+        <table border="0" width="550" cellpadding="35" style="background-color: rgba(0, 0, 0, 0.75); border: 1.5px solid white; border-radius: 12px; backdrop-filter: blur(10px);">
+            <tr>
+                <td>
+                    <p align="left"><a href="index.html" style="text-decoration: none; font-family: Montserrat; color: #888; font-size: 10px;">← BACK</a></p>
+                    <center>
+                        <font face="Playfair Display" size="6" color="white"><i><b>Archive of Feelings</b></i></font><br><br>
+                        <input type="text" id="searchInput" onkeyup="searchNotes()" placeholder="Search keywords..." style="width: 85%; padding: 10px; border-radius: 20px; border: 1px solid white; background: rgba(0,0,0,0.4); color: white; outline: none; font-size: 12px; text-align: center;">
+                    </center>
+                    <hr width="100%" color="white" size="1" style="margin-top: 25px; opacity: 0.2;">
+                    <div id="wallOfNotes"></div>
+                </td>
+            </tr>
+        </table>
+    </center>
+
+    <script>
+        function loadNotes() {
+            var wall = document.getElementById("wallOfNotes");
+            var notes = JSON.parse(localStorage.getItem("diaryNotes") || "[]");
+            wall.innerHTML = "";
+            if (notes.length === 0) {
+                wall.innerHTML = "<br><center><font color='#888' size='2'>No entries found.</font></center>";
+            } else {
+                notes.forEach(function(item, index) {
+                    var div = document.createElement("div");
+                    div.className = "note-item";
+                    div.innerHTML = "<span class='del-btn' onclick='deleteNote(" + index + ")'>[delete]</span>" +
+                                   "<span class='date-text'>" + item.date + "</span><br>" +
+                                   "<b style='font-family: Playfair Display; font-size: 15px;'>Reflection:</b>" +
+                                   "<span class='note-text'>" + item.content + "</span>";
+                    wall.appendChild(div);
+                });
+            }
+        }
+        function deleteNote(index) {
+            if (confirm("Delete this entry?")) {
+                var notes = JSON.parse(localStorage.getItem("diaryNotes") || "[]");
+                notes.splice(index, 1);
+                localStorage.setItem("diaryNotes", JSON.stringify(notes));
+                loadNotes();
+            }
+        }
+        function searchNotes() {
+            var input = document.getElementById('searchInput').value.toLowerCase();
+            var notes = document.getElementsByClassName('note-item');
+            for (var i = 0; i < notes.length; i++) {
+                var content = notes[i].querySelector('.note-text').innerText.toLowerCase();
+                notes[i].style.display = content.includes(input) ? "" : "none";
+            }
+        }
+        window.onload = loadNotes;
+    </script>
+</body>
+</html>
